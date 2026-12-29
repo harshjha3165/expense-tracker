@@ -13,6 +13,6 @@ window.APP_CONFIG = {
     { id: "harsh", name: "Harsh", email: "harsh@example.com" },
     { id: "mahek", name: "Mahek", email: "mahek@example.com" },
   ],
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://loemntmjrjafwdfutjmd.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_PXogLPQR-VZdP7wxwQEVtA_rJIJTylf",
 };
