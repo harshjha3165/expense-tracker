@@ -92,6 +92,7 @@ header { display: flex; justify-content: space-between; }
   padding: 9px 13px; border-radius: 999px;
   background: var(--soft); border: 1px solid var(--line); font-size: 14px;
 }
+.who button { flex: 1; padding: 16px; font-size: 17px; border-radius: 12px; }
 .chips button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 .monthnav { display: flex; align-items: center; justify-content: space-between; }

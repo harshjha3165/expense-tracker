@@ -30,7 +30,6 @@
     save: function (rows) { localStorage.setItem(this.key, JSON.stringify(rows)); },
     init: async function () { return { email: "demo" }; },
     signIn: async function () {},
-    signUp: async function () {},
     signOut: async function () {},
     add: async function (exp) {
       var rows = this.all();
@@ -56,14 +55,11 @@
     init: async function () {
       var mod = await import("https://esm.sh/@supabase/supabase-js@2");
       db = mod.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-      return check(await db.auth.getSession()).session;
+      var session = check(await db.auth.getSession()).session;
+      return session ? session.user : null;
     },
     signIn: async function (email, password) {
-      check(await db.auth.signInWithPassword({ email: email, password: password }));
-    },
-    // Returns true when the account is ready to use straight away.
-    signUp: async function (email, password) {
-      return !!check(await db.auth.signUp({ email: email, password: password })).session;
+      return check(await db.auth.signInWithPassword({ email: email, password: password })).user;
     },
     signOut: async function () { await db.auth.signOut(); },
     add: async function (exp) { check(await db.from("expenses").insert(exp)); },
@@ -337,32 +333,55 @@
   }
 
   // ---------- login ----------
-  async function enter() {
+  var users = cfg.USERS || [];
+  var who = null;
+
+  function renderWho() {
+    var box = $("who");
+    users.forEach(function (u) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = u.name;
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.addEventListener("click", function () {
+        who = u;
+        box.querySelectorAll("button").forEach(function (x) {
+          x.setAttribute("aria-checked", String(x === b));
+        });
+        $("password").focus();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  async function enter(user) {
+    var known = users.filter(function (u) {
+      return user && user.email && u.email.toLowerCase() === user.email.toLowerCase();
+    })[0];
+    $("logout").textContent = known ? "Log out (" + known.name + ")" : "Log out";
     $("date").value = ymd(new Date());
     $("demo-banner").hidden = !demo;
     $("logout").hidden = demo;
+    view = { mode: "week", anchor: new Date() };
     show("add");
     try { await refreshTotals(); } catch (err) { say($("add-msg"), "Could not load: " + err.message, true); }
   }
 
-  async function onLogin(e, isSignup) {
-    if (e) e.preventDefault();
+  async function onLogin(e) {
+    e.preventDefault();
     var msg = $("login-msg");
-    var email = $("email").value.trim(), password = $("password").value;
-    if (!email || password.length < 6) return say(msg, "Enter your email and a password of 6+ characters", true);
+    var password = $("password").value;
+    if (!who) return say(msg, "Tap your name first", true);
+    if (!password) return say(msg, "Enter your password", true);
     say(msg, "Please wait…");
     try {
-      if (isSignup) {
-        var ready = await store.signUp(email, password);
-        if (!ready) return say(msg, "Account created. Open the link sent to your email, then log in.");
-      } else {
-        await store.signIn(email, password);
-      }
+      var user = await store.signIn(who.email, password);
       say(msg, "");
       $("password").value = "";
-      await enter();
+      await enter(user);
     } catch (err) {
-      say(msg, err.message, true);
+      say(msg, /invalid login/i.test(err.message) ? "Wrong password for " + who.name : err.message, true);
     }
   }
 
@@ -370,8 +389,8 @@
   async function start() {
     renderCats();
     $("add-form").addEventListener("submit", onAdd);
-    $("login-form").addEventListener("submit", function (e) { onLogin(e, false); });
-    $("signup").addEventListener("click", function () { onLogin(null, true); });
+    renderWho();
+    $("login-form").addEventListener("submit", onLogin);
     $("prev").addEventListener("click", function () { shift(-1); });
     $("next").addEventListener("click", function () { shift(1); });
     document.querySelectorAll(".seg button").forEach(function (b) {
@@ -382,6 +401,7 @@
     });
     $("logout").addEventListener("click", async function () {
       await store.signOut();
+      $("add-msg").textContent = "";
       show("login");
     });
     document.querySelectorAll("#tabs button").forEach(function (b) {
@@ -392,8 +412,8 @@
     });
 
     try {
-      var session = await store.init();
-      if (session) await enter(); else show("login");
+      var user = await store.init();
+      if (user) await enter(user); else show("login");
     } catch (err) {
       show("login");
       say($("login-msg"), "Could not connect: " + err.message, true);

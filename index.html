@@ -19,16 +19,13 @@
     <!-- Login -->
     <section id="login" hidden>
       <h1>Kharcha</h1>
-      <p class="muted">Track where your money goes.</p>
+      <p class="muted">Who is adding expenses?</p>
       <form id="login-form">
-        <label>Email
-          <input id="email" type="email" autocomplete="email" required>
-        </label>
+        <div id="who" class="chips who" role="radiogroup" aria-label="Who are you?"></div>
         <label>Password
-          <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+          <input id="password" type="password" autocomplete="current-password" required>
         </label>
         <button class="primary" type="submit">Log in</button>
-        <button class="link" type="button" id="signup">New here? Create account</button>
         <p id="login-msg" class="msg" role="alert"></p>
       </form>
     </section>
