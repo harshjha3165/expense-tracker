@@ -3,13 +3,15 @@
 // person's expenses private. Never put the service_role key here.
 // While these are empty the app runs in demo mode and saves only on this device.
 //
-// USERS are the only people who can log in. Create each one in the Supabase dashboard
-// (Authentication > Users > Add user, with "Auto Confirm User" ticked) using the same
-// email as below and a password of their choice. The emails do not need to be real.
+// USERS are the only people who can log in. They type their id on the login screen.
+// Create each one in the Supabase dashboard (Authentication > Users > Add user, with
+// "Auto Confirm User" ticked) using the same email as below and a password of their
+// choice. The emails do not need to be real. Passwords live only in Supabase: never
+// write them in this file, because this file is public.
 window.APP_CONFIG = {
   USERS: [
-    { name: "Harsh", email: "harsh@example.com" },
-    { name: "Mahek", email: "mahek@example.com" },
+    { id: "harsh", name: "Harsh", email: "harsh@example.com" },
+    { id: "mahek", name: "Mahek", email: "mahek@example.com" },
   ],
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",

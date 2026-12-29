@@ -92,7 +92,6 @@ header { display: flex; justify-content: space-between; }
   padding: 9px 13px; border-radius: 999px;
   background: var(--soft); border: 1px solid var(--line); font-size: 14px;
 }
-.who button { flex: 1; padding: 16px; font-size: 17px; border-radius: 12px; }
 .chips button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 
 .monthnav { display: flex; align-items: center; justify-content: space-between; }
@@ -130,7 +129,24 @@ header { display: flex; justify-content: space-between; }
 .item .amt { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .item .del { color: var(--muted); font-size: 20px; width: 40px; height: 40px; flex: none; }
 .empty { color: var(--muted); text-align: center; padding: 24px 0; font-size: 14px; }
-#logout { display: block; margin: 28px auto 0; }
+#topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 18px; }
+#profile { position: relative; font-size: 15px; }
+#profile summary {
+  display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer;
+  padding: 4px 4px 4px 12px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line);
+  font-weight: 600; -webkit-user-select: none; user-select: none;
+}
+#profile summary::-webkit-details-marker { display: none; }
+#avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+#profile .menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; min-width: 200px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+#logout { display: block; width: 100%; margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--soft); color: var(--danger); font-weight: 600; }
 
 nav {
   position: fixed; left: 0; right: 0; bottom: 0;

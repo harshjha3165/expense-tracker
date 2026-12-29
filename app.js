@@ -81,6 +81,10 @@
   function show(name) {
     ["login", "add", "insights"].forEach(function (id) { $(id).hidden = id !== name; });
     $("tabs").hidden = name === "login";
+    $("topbar").hidden = name === "login";
+    document.addEventListener("click", function (e) {
+      if (!$("profile").contains(e.target)) $("profile").open = false;
+    });
     document.querySelectorAll("#tabs button").forEach(function (b) {
       b.classList.toggle("active", b.dataset.tab === name);
     });
@@ -334,32 +338,15 @@
 
   // ---------- login ----------
   var users = cfg.USERS || [];
-  var who = null;
-
-  function renderWho() {
-    var box = $("who");
-    users.forEach(function (u) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.textContent = u.name;
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", "false");
-      b.addEventListener("click", function () {
-        who = u;
-        box.querySelectorAll("button").forEach(function (x) {
-          x.setAttribute("aria-checked", String(x === b));
-        });
-        $("password").focus();
-      });
-      box.appendChild(b);
-    });
-  }
-
   async function enter(user) {
     var known = users.filter(function (u) {
       return user && user.email && u.email.toLowerCase() === user.email.toLowerCase();
     })[0];
-    $("logout").textContent = known ? "Log out (" + known.name + ")" : "Log out";
+    var name = demo ? "Demo" : known ? known.name : "You";
+    $("pname").textContent = name;
+    $("avatar").textContent = name.charAt(0).toUpperCase();
+    $("pinfo").textContent = demo ? "Demo mode: saved only on this device" : "Signed in as " + (known ? known.id : user.email);
+    $("profile").open = false;
     $("date").value = ymd(new Date());
     $("demo-banner").hidden = !demo;
     $("logout").hidden = demo;
@@ -371,8 +358,10 @@
   async function onLogin(e) {
     e.preventDefault();
     var msg = $("login-msg");
+    var id = $("userid").value.trim().toLowerCase();
     var password = $("password").value;
-    if (!who) return say(msg, "Tap your name first", true);
+    var who = users.filter(function (u) { return u.id === id; })[0];
+    if (!who) return say(msg, "Unknown user ID", true);
     if (!password) return say(msg, "Enter your password", true);
     say(msg, "Please wait…");
     try {
@@ -381,7 +370,7 @@
       $("password").value = "";
       await enter(user);
     } catch (err) {
-      say(msg, /invalid login/i.test(err.message) ? "Wrong password for " + who.name : err.message, true);
+      say(msg, /invalid login/i.test(err.message) ? "Wrong password" : err.message, true);
     }
   }
 
@@ -389,7 +378,6 @@
   async function start() {
     renderCats();
     $("add-form").addEventListener("submit", onAdd);
-    renderWho();
     $("login-form").addEventListener("submit", onLogin);
     $("prev").addEventListener("click", function () { shift(-1); });
     $("next").addEventListener("click", function () { shift(1); });
@@ -402,6 +390,7 @@
     $("logout").addEventListener("click", async function () {
       await store.signOut();
       $("add-msg").textContent = "";
+      $("profile").open = false;
       show("login");
     });
     document.querySelectorAll("#tabs button").forEach(function (b) {

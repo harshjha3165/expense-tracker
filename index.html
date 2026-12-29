@@ -19,9 +19,11 @@
     <!-- Login -->
     <section id="login" hidden>
       <h1>Kharcha</h1>
-      <p class="muted">Who is adding expenses?</p>
+      <p class="muted">Log in once and this phone stays signed in.</p>
       <form id="login-form">
-        <div id="who" class="chips who" role="radiogroup" aria-label="Who are you?"></div>
+        <label>User ID
+          <input id="userid" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        </label>
         <label>Password
           <input id="password" type="password" autocomplete="current-password" required>
         </label>
@@ -29,6 +31,21 @@
         <p id="login-msg" class="msg" role="alert"></p>
       </form>
     </section>
+
+    <!-- Top bar with profile -->
+    <div id="topbar" hidden>
+      <strong>Kharcha</strong>
+      <details id="profile">
+        <summary aria-label="Profile">
+          <span id="pname"></span>
+          <span id="avatar" aria-hidden="true"></span>
+        </summary>
+        <div class="menu">
+          <div id="pinfo" class="muted small"></div>
+          <button type="button" id="logout">Log out</button>
+        </div>
+      </details>
+    </div>
 
     <!-- Add expense -->
     <section id="add" hidden>
@@ -79,7 +96,6 @@
       <div id="bars"></div>
       <h3>All expenses</h3>
       <div id="list"></div>
-      <button class="link" type="button" id="logout">Log out</button>
     </section>
   </main>
 
