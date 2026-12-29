@@ -18,9 +18,10 @@
 
     <!-- Login -->
     <section id="login" hidden>
+      <div class="logo" aria-hidden="true">₹</div>
       <h1>Kharcha</h1>
-      <p class="muted">Log in once and this phone stays signed in.</p>
-      <form id="login-form">
+      <p class="muted">Know where your money goes.</p>
+      <form id="login-form" class="card">
         <label>User ID
           <input id="userid" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
         </label>
@@ -30,11 +31,15 @@
         <button class="primary" type="submit">Log in</button>
         <p id="login-msg" class="msg" role="alert"></p>
       </form>
+      <p class="muted small center">Log in once and this phone stays signed in.</p>
     </section>
 
     <!-- Top bar with profile -->
     <div id="topbar" hidden>
-      <strong>Kharcha</strong>
+      <div>
+        <div id="greet" class="muted small"></div>
+        <div id="hello"></div>
+      </div>
       <details id="profile">
         <summary aria-label="Profile">
           <span id="pname"></span>
@@ -49,19 +54,19 @@
 
     <!-- Add expense -->
     <section id="add" hidden>
-      <header>
+      <header class="hero">
         <div>
-          <div class="muted small">Today</div>
-          <div id="today-total" class="stat">₹0</div>
+          <div class="hero-label">Spent today</div>
+          <div id="today-total" class="hero-big">₹0</div>
         </div>
         <div class="right">
-          <div class="muted small">This month</div>
-          <div id="month-total" class="stat">₹0</div>
+          <div class="hero-label">This month</div>
+          <div id="month-total" class="hero-small">₹0</div>
         </div>
       </header>
-      <p id="demo-banner" class="banner" hidden>Demo mode: saved only on this device. Add Supabase keys in config.js to sync.</p>
+      <p id="demo-banner" class="banner" hidden>Demo mode: saved only on this device.</p>
 
-      <form id="add-form">
+      <form id="add-form" class="card">
         <div class="amount">
           <span>₹</span>
           <input id="amount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in rupees" required>
@@ -80,28 +85,34 @@
         <button type="button" role="tab" data-mode="week" aria-selected="true">Week</button>
         <button type="button" role="tab" data-mode="month" aria-selected="false">Month</button>
       </div>
-      <div class="monthnav">
-        <button type="button" id="prev" aria-label="Previous">‹</button>
-        <h2 id="period-label"></h2>
-        <button type="button" id="next" aria-label="Next">›</button>
+      <div class="card">
+        <div class="monthnav">
+          <button type="button" id="prev" aria-label="Previous">‹</button>
+          <h2 id="period-label"></h2>
+          <button type="button" id="next" aria-label="Next">›</button>
+        </div>
+        <div class="total">
+          <div id="sum" class="big">₹0</div>
+          <div id="compare" class="small"></div>
+          <div id="sum-sub" class="muted small"></div>
+        </div>
+        <div id="chart" class="chart"></div>
       </div>
-      <div class="total">
-        <div id="sum" class="big">₹0</div>
-        <div id="compare" class="small"></div>
-        <div id="sum-sub" class="muted small"></div>
-      </div>
-      <div id="chart" class="chart"></div>
       <p id="top" class="top" hidden></p>
       <h3>By category</h3>
-      <div id="bars"></div>
+      <div id="bars" class="card"></div>
       <h3>All expenses</h3>
-      <div id="list"></div>
+      <div id="list" class="card"></div>
     </section>
   </main>
 
   <nav id="tabs" hidden>
-    <button type="button" data-tab="add" class="active">Add</button>
-    <button type="button" data-tab="insights">Insights</button>
+    <button type="button" data-tab="add" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add
+    </button>
+    <button type="button" data-tab="insights">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6M12 20V5M18 20v-9"/></svg>Insights
+    </button>
   </nav>
 
   <script src="config.js"></script>

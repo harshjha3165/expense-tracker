@@ -7,6 +7,13 @@
     "Study", "Health", "Family", "Other",
   ];
 
+  var ICONS = {
+    "Food": "🍛", "Chai & Snacks": "☕", "Groceries": "🛒", "Travel": "🚕", "Ghoomna": "🎉",
+    "Rent / PG": "🏠", "Bills & Recharge": "📱", "Shopping": "🛍️", "Subscriptions": "📺",
+    "Study": "📚", "Health": "💊", "Family": "💝", "Other": "✨",
+  };
+  function icon(name) { return ICONS[name] || "•"; }
+
   var $ = function (id) { return document.getElementById(id); };
   var cfg = window.APP_CONFIG || {};
   var demo = !(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
@@ -100,7 +107,7 @@
     CATEGORIES.forEach(function (name) {
       var b = document.createElement("button");
       b.type = "button";
-      b.textContent = name;
+      b.textContent = icon(name) + " " + name;
       b.setAttribute("role", "radio");
       b.setAttribute("aria-checked", "false");
       b.addEventListener("click", function () {
@@ -241,18 +248,18 @@
 
     $("sum").textContent = rupees(total);
     var cmp = $("compare");
-    cmp.className = "small";
+    cmp.className = "pill";
     if (!prevTotal) {
-      cmp.textContent = "Nothing recorded the " + p.word + " before";
+      cmp.textContent = "No spending the " + p.word + " before";
       cmp.classList.add("muted");
     } else if (total === prevTotal) {
-      cmp.textContent = "Same as the " + p.word + " before";
+      cmp.textContent = "Same as last " + p.word;
       cmp.classList.add("muted");
     } else {
       var pct = Math.round(Math.abs(total - prevTotal) / prevTotal * 100);
       var more = total > prevTotal;
       cmp.textContent = (more ? "▲ " : "▼ ") + pct + "% " + (more ? "more" : "less") +
-        " than the " + p.word + " before (" + rupees(prevTotal) + ")";
+        " than last " + p.word + " (" + rupees(prevTotal) + ")";
       cmp.classList.add(more ? "up" : "down");
     }
     var days = isCurrent ? dayDiff(new Date(today.getFullYear(), today.getMonth(), today.getDate()), p.start) + 1
@@ -290,7 +297,7 @@
     top.textContent = "Most spent on " + cats[0] + ": " + rupees(max) + " (" + Math.round(max / total * 100) + "% of this " + p.word + ")";
     cats.forEach(function (name) {
       var bar = el("div", "bar"), row = el("div", "row");
-      row.appendChild(el("span", "", name));
+      row.appendChild(el("span", "", icon(name) + "  " + name));
       row.appendChild(el("span", "", rupees(byCat[name]) + " · " + Math.round(byCat[name] / total * 100) + "%"));
       var track = el("div", "track"), fill = el("div", "fill");
       fill.style.width = Math.max(2, byCat[name] / max * 100) + "%";
@@ -321,6 +328,7 @@
         renderInsights();
         refreshTotals().catch(function () {});
       });
+      item.appendChild(el("div", "ico", icon(x.category)));
       item.appendChild(what);
       item.appendChild(el("div", "amt", rupees(x.amount)));
       item.appendChild(del);
@@ -343,6 +351,9 @@
       return user && user.email && u.email.toLowerCase() === user.email.toLowerCase();
     })[0];
     var name = demo ? "Demo" : known ? known.name : "You";
+    var hr = new Date().getHours();
+    $("greet").textContent = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+    $("hello").textContent = demo ? "Kharcha" : name;
     $("pname").textContent = name;
     $("avatar").textContent = name.charAt(0).toUpperCase();
     $("pinfo").textContent = demo ? "Demo mode: saved only on this device" : "Signed in as " + (known ? known.id : user.email);
