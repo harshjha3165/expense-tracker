@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Kharcha">
   <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-180.png">
   <title>Kharcha</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,7 +23,7 @@
       <div class="logo" aria-hidden="true">₹</div>
       <h1>Kharcha</h1>
       <p class="muted">Know where your money goes.</p>
-      <form id="login-form" class="card">
+      <form id="login-form">
         <label>User ID
           <input id="userid" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
         </label>
@@ -34,52 +36,53 @@
       <p class="muted small center">Log in once and this phone stays signed in.</p>
     </section>
 
-    <!-- Top bar with profile -->
+    <!-- Top bar -->
     <div id="topbar" hidden>
       <div>
         <div id="greet" class="muted small"></div>
         <div id="hello"></div>
       </div>
-      <details id="profile">
-        <summary aria-label="Profile">
-          <span id="pname"></span>
-          <span id="avatar" aria-hidden="true"></span>
-        </summary>
-        <div class="menu">
-          <div id="pinfo" class="muted small"></div>
-          <button type="button" id="logout">Log out</button>
-        </div>
-      </details>
+      <button type="button" id="profile-btn" aria-label="Settings">
+        <span id="avatar" aria-hidden="true"></span>
+      </button>
     </div>
 
-    <!-- Add expense -->
-    <section id="add" hidden>
-      <header class="hero">
-        <div>
-          <div class="hero-label">Spent today</div>
-          <div id="today-total" class="hero-big">₹0</div>
-        </div>
-        <div class="right">
-          <div class="hero-label">This month</div>
-          <div id="month-total" class="hero-small">₹0</div>
-        </div>
-      </header>
+    <!-- Home -->
+    <section id="home" hidden>
+      <div class="tiles">
+        <div class="tile"><div class="lab">Today</div><div class="num" id="t-day">₹0</div><div class="sub" id="t-day-sub"></div></div>
+        <div class="tile"><div class="lab">This week</div><div class="num" id="t-week">₹0</div><div class="sub" id="t-week-sub"></div></div>
+        <div class="tile"><div class="lab">This month</div><div class="num" id="t-month">₹0</div><div class="sub" id="t-month-sub"></div></div>
+      </div>
       <p id="demo-banner" class="banner" hidden>Demo mode: saved only on this device.</p>
 
-      <form id="add-form" class="card">
-        <div class="amount">
-          <span>₹</span>
-          <input id="amount" type="text" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in rupees" required>
-        </div>
-        <div id="cats" class="chips" role="radiogroup" aria-label="Category"></div>
-        <input id="note" type="text" placeholder="Note (optional)" maxlength="80" autocomplete="off">
-        <input id="date" type="date" aria-label="Date" required>
-        <button class="primary" type="submit">Add expense</button>
-        <p id="add-msg" class="msg" role="status"></p>
-      </form>
+      <div class="card" id="budget-card" hidden>
+        <div class="row"><span class="lab">Monthly budget</span><button type="button" class="textbtn" id="budget-edit">Edit</button></div>
+        <div id="b-main" class="num big"></div>
+        <div class="track"><div id="b-fill" class="fill"></div></div>
+        <div class="row sub"><span id="b-spent"></span><span id="b-safe"></span></div>
+      </div>
+      <button type="button" class="card cta" id="budget-set" hidden><span>Set a monthly budget</span><span aria-hidden="true">→</span></button>
+
+      <div class="card">
+        <div class="lab">Projected this month</div>
+        <div id="p-main" class="num big"></div>
+        <div id="p-sub" class="sub"></div>
+        <div id="p-pills" class="pills"></div>
+        <div id="trend" class="trend"></div>
+      </div>
+
+      <div class="card" id="vs-card" hidden>
+        <div class="lab">This month, you and <span id="vs-name"></span></div>
+        <div id="vs-rows"></div>
+        <div id="vs-text" class="strong"></div>
+      </div>
+
+      <div class="row head"><h3>Recent</h3><button type="button" class="textbtn" id="see-all">See all</button></div>
+      <div id="recent" class="card list"></div>
     </section>
 
-    <!-- Insights: week or month -->
+    <!-- Insights -->
     <section id="insights" hidden>
       <div class="seg" role="tablist" aria-label="Period">
         <button type="button" role="tab" data-mode="week" aria-selected="true">Week</button>
@@ -92,26 +95,99 @@
           <button type="button" id="next" aria-label="Next">›</button>
         </div>
         <div class="total">
-          <div id="sum" class="big">₹0</div>
-          <div id="compare" class="small"></div>
-          <div id="sum-sub" class="muted small"></div>
+          <div id="sum" class="num big">₹0</div>
+          <div id="compare" class="pill"></div>
+          <div id="sum-sub" class="sub"></div>
         </div>
         <div id="chart" class="chart"></div>
       </div>
       <p id="top" class="top" hidden></p>
       <h3>By category</h3>
-      <div id="bars" class="card"></div>
-      <h3>All expenses</h3>
-      <div id="list" class="card"></div>
+      <div id="bars" class="card list"></div>
+    </section>
+
+    <!-- History -->
+    <section id="history" hidden>
+      <input id="search" type="search" placeholder="Search by note, category or amount" autocomplete="off" aria-label="Search expenses">
+      <div class="pillrow" id="h-range" role="tablist" aria-label="Period">
+        <button type="button" data-range="today">Today</button>
+        <button type="button" data-range="week">This week</button>
+        <button type="button" data-range="month">This month</button>
+        <button type="button" data-range="all">All</button>
+      </div>
+      <div class="row head"><span id="h-summary" class="sub"></span><button type="button" class="textbtn" id="h-export">Export</button></div>
+      <div id="h-list" class="card list"></div>
+      <button type="button" id="h-more" class="textbtn wide" hidden>Show more</button>
     </section>
   </main>
 
+  <!-- Add / edit sheet -->
+  <div id="sheet" class="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-head">
+        <button type="button" class="textbtn" id="s-close">Cancel</button>
+        <span id="sheet-title" class="lab">How much?</span>
+        <button type="button" class="textbtn danger" id="s-delete">Delete</button>
+      </div>
+      <div id="s-amount" class="amount" aria-live="polite">₹0</div>
+      <div id="s-cats" class="chips" role="radiogroup" aria-label="Category"></div>
+      <div class="row gap">
+        <input id="s-note" type="text" placeholder="Note" maxlength="80" autocomplete="off" aria-label="Note">
+        <input id="s-date" type="date" aria-label="Date">
+      </div>
+      <div id="keypad" class="keypad" aria-label="Number pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k=".">.</button><button type="button" data-k="0">0</button><button type="button" data-k="back" aria-label="Delete digit">⌫</button>
+      </div>
+      <button type="button" class="primary" id="s-save">Save</button>
+    </div>
+  </div>
+
+  <!-- Settings sheet -->
+  <div id="settings" class="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="set-title">
+      <div class="sheet-head">
+        <span></span>
+        <span id="set-title" class="lab">Settings</span>
+        <button type="button" class="textbtn" id="set-close">Done</button>
+      </div>
+      <h3>Monthly budget</h3>
+      <div class="row gap">
+        <input id="set-budget" type="text" inputmode="numeric" placeholder="No budget set" aria-label="Monthly budget in rupees">
+        <button type="button" class="chipbtn" id="set-budget-save">Save</button>
+      </div>
+      <h3>Categories</h3>
+      <div id="set-cats" class="card list inner"></div>
+      <div class="row gap">
+        <input id="set-newcat" type="text" placeholder="New category" maxlength="24" autocomplete="off" aria-label="New category name">
+        <button type="button" class="chipbtn" id="set-addcat">Add</button>
+      </div>
+      <h3>Data</h3>
+      <button type="button" class="rowbtn" id="set-export">Export all expenses</button>
+      <h3>Account</h3>
+      <div id="set-who" class="sub"></div>
+      <button type="button" class="rowbtn danger" id="logout">Log out</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
   <nav id="tabs" hidden>
-    <button type="button" data-tab="add" class="active">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add
-    </button>
-    <button type="button" data-tab="insights">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6M12 20V5M18 20v-9"/></svg>Insights
+    <div class="navpill">
+      <button type="button" data-tab="home" class="active">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Home
+      </button>
+      <button type="button" data-tab="insights">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6M12 20V5M18 20v-9"/></svg>Insights
+      </button>
+      <button type="button" data-tab="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>History
+      </button>
+    </div>
+    <button type="button" id="fab" aria-label="Add expense">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
     </button>
   </nav>
 
